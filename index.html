@@ -3,220 +3,90 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Interactive Card Details Form</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+  <title>Frontend Mentor | Interactive card details form</title>
 </head>
-<body>
-<div id="app"></div>
+<body style="margin: 0; font-family: sans-serif; text-transform: uppercase;">
+  <div style="display: flex; flex-direction: row; align-items: center;">
+    <img src="images/bg-main-desktop.png" style="object-fit: contain;">
+    <div style="display: flex; flex-direction: column; gap: 30px; justify-content: center; align-items: center;">
+      <div style="display: flex; flex-direction: column; justify-content: space-between; background-image: url(images/bg-card-front.png); background-size: cover; background-position: center; width: 405px; height: 220px; box-sizing: border-box; background-clip: border-box; background-repeat: no-repeat; color: white; padding: 20px; position: relative; right: 300px; box-shadow: 5px 10px 10px rgba(0, 0, 0, 0.1);">
+        <div style="display: flex; flex-direction: row; align-items: center; gap: 10px;">
+          <div style="background-color: white; border-radius: 50%; width: 30px; height: 30px;"></div>
+          <div style="background-color: transparent; border: 1px solid white; border-radius: 50%; width: 15px; height: 15px;"></div>
+        </div>
+        <h1 style="font-weight: 300;" class="two">0000 0000 0000 0000</h1>
+        <div style="display: flex; flex-direction: row; justify-content: space-between">
+          <p class="one">Jane Appleseed</p>
+          <p class="three">00/00</p>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; background-image: url(images/bg-card-back.png); background-size: cover; background-position: center; width: 405px; height: 220px; box-sizing: border-box; background-clip: border-box; background-repeat: no-repeat; color: white; padding: 20px; position: relative; right: 230px; box-shadow: 5px 10px 10px rgba(0, 0, 0, 0.1);">
+        <p style="margin-top: 80px; margin-left: 300px; font-weight: 500;" class="four">000</p>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 15px;" class="right">
+      <div style="display: flex; flex-direction: column;">
+        <p style="font-size: 13px;">Cardholder Name</p>
+        <input type="text" placeholder="e.g. Jane Appleseed" class="cardholder-name" style="padding: 10px; border-radius: 5px; border: 1px solid rgba(0, 0, 0, 0.4)">
+      </div>
+      <div style="display: flex; flex-direction: column;">
+        <p style="font-size: 13px;">Card Number</p>
+        <input type="text" placeholder="e.g. 1234 5678 9123 0000" class="card-number" style="padding: 10px; border-radius: 5px; border: 1px solid rgba(0, 0, 0, 0.4)">
+      </div>
+      <div style="display: flex; flex-direction: row; justify-content: space-between; align-items: center; gap: 20px;">
+        <div style="display: flex; flex-direction: column;">
+          <p style="font-size: 13px;">Exp. Date (MM/YY)</p>
+          <div style="display: flex; flex-direction: row; align-items: center; gap: 10px;">
+            <input type="text" placeholder="MM" class="mm" style="padding: 10px; border-radius: 5px; border: 1px solid rgba(0, 0, 0, 0.4)">
+            <input type="text" placeholder="YY" class="yy" style="padding: 10px; border-radius: 5px; border: 1px solid rgba(0, 0, 0, 0.4)">
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column;">
+          <p style="font-size: 13px;">CVC</p>
+          <input type="text" placeholder="e.g. 123" class="cvc" style="padding: 10px; border-radius: 5px; border: 1px solid rgba(0, 0, 0, 0.4)">
+        </div>
+      </div>
+      <button style="padding: 10px; border-radius: 5px;background-color: rgb(34, 9, 30); color: white; border: none;" class="confirm">Confirm</button>
+    </div>
+  </div>
+  <script>
+    const cardHolderName = document.querySelector('.cardholder-name')
+    const cardNumber = document.querySelector('.card-number')
+    const mm = document.querySelector('.mm')
+    const yy = document.querySelector('.yy')
+    const cvc = document.querySelector('.cvc')
+    const one = document.querySelector('.one')
+    const two = document.querySelector('.two')
+    const three = document.querySelector('.three')
+    const four = document.querySelector('.four')
+    const confirm = document.querySelector('.confirm')
+    const right = document.querySelector('.right')
 
-<script>
-// --- ОБЩИЕ СТИЛИ ТЕЛА ---
-document.body.style.margin = "0";
-document.body.style.fontFamily = "'Space Mono', monospace";
-document.body.style.minHeight = "100vh";
-
-const app = document.getElementById("app");
-app.style.display = "flex";
-app.style.width = "100%";
-app.style.minHeight = "100vh";
-
-// --- ЛЕВАЯ ПАНЕЛЬ (ФОН И КАРТЫ) ---
-const left = document.createElement("div");
-left.style.width = "35%";
-left.style.position = "relative";
-left.style.backgroundImage = "linear-gradient(135deg, #21092f, #502251)"; // Градиент на случай отсутствия картинок
-left.style.backgroundSize = "cover";
-left.style.display = "flex";
-left.style.flexDirection = "column";
-
-// ПЕРЕДНЯЯ КАРТА
-const front = document.createElement("div");
-front.style.position = "absolute";
-front.style.top = "120px";
-front.style.left = "80px";
-front.style.width = "380px";
-front.style.height = "212px";
-front.style.borderRadius = "12px";
-front.style.padding = "26px 28px";
-front.style.color = "white";
-front.style.display = "flex";
-front.style.flexDirection = "column";
-front.style.justifyContent = "space-between";
-front.style.boxShadow = "0 20px 50px rgba(0,0,0,0.2)";
-front.style.background = "linear-gradient(135deg, #6348fe, #610595)";
-front.style.zIndex = "2";
-
-// Логотип на карте
-const logoRow = document.createElement("div");
-logoRow.style.display = "flex";
-logoRow.style.alignItems = "center";
-logoRow.style.gap = "15px";
-
-const bigCircle = document.createElement("div");
-bigCircle.style.width = "46px";
-bigCircle.style.height = "46px";
-bigCircle.style.borderRadius = "50%";
-bigCircle.style.backgroundColor = "white";
-
-const smallCircle = document.createElement("div");
-smallCircle.style.width = "20px";
-smallCircle.style.height = "20px";
-smallCircle.style.borderRadius = "50%";
-smallCircle.style.border = "1px solid white";
-
-logoRow.append(bigCircle, smallCircle);
-
-const number = document.createElement("div");
-number.id = "display-number";
-number.innerText = "0000 0000 0000 0000";
-number.style.letterSpacing = "3.5px";
-number.style.fontSize = "24px";
-
-const bottomRow = document.createElement("div");
-bottomRow.style.display = "flex";
-bottomRow.style.justifyContent = "space-between";
-bottomRow.style.fontSize = "13px";
-bottomRow.style.letterSpacing = "2px";
-
-const cardName = document.createElement("span");
-cardName.innerText = "JANE APPLESEED";
-
-const cardDate = document.createElement("span");
-cardDate.innerText = "00/00";
-
-bottomRow.append(cardName, cardDate);
-front.append(logoRow, number, bottomRow);
-
-// ЗАДНЯЯ КАРТА
-const back = document.createElement("div");
-back.style.position = "absolute";
-back.style.top = "380px";
-back.style.left = "160px";
-back.style.width = "380px";
-back.style.height = "212px";
-back.style.borderRadius = "12px";
-back.style.backgroundColor = "#d2d3d9";
-back.style.display = "flex";
-back.style.alignItems = "center";
-back.style.justifyContent = "flex-end";
-back.style.paddingRight = "50px";
-back.style.boxShadow = "0 20px 50px rgba(0,0,0,0.1)";
-
-const cvcDisplay = document.createElement("span");
-cvcDisplay.innerText = "000";
-cvcDisplay.style.color = "white";
-cvcDisplay.style.letterSpacing = "2px";
-
-back.append(cvcDisplay);
-left.append(front, back);
-
-// --- ПРАВАЯ ПАНЕЛЬ (ФОРМА) ---
-const right = document.createElement("div");
-right.style.flex = "1";
-right.style.display = "flex";
-right.style.justifyContent = "center";
-right.style.alignItems = "center";
-right.style.backgroundColor = "white";
-
-const form = document.createElement("form");
-form.style.width = "380px";
-form.style.display = "flex";
-form.style.flexDirection = "column";
-form.style.gap = "20px";
-
-// Функция создания полей
-function createField(labelTxt, placeholder, maxLength) {
-    const cont = document.createElement("div");
-    cont.style.display = "flex";
-    cont.style.flexDirection = "column";
-    cont.style.gap = "8px";
-
-    const label = document.createElement("label");
-    label.innerText = labelTxt.toUpperCase();
-    label.style.fontSize = "12px";
-    label.style.fontWeight = "bold";
-    label.style.letterSpacing = "2px";
-
-    const input = document.createElement("input");
-    input.placeholder = placeholder;
-    input.maxLength = maxLength;
-    input.style.padding = "12px";
-    input.style.borderRadius = "8px";
-    input.style.border = "1px solid #dfdee0";
-    input.style.outline = "none";
-    input.style.fontSize = "18px";
-
-    cont.append(label, input);
-    return { cont, input };
-}
-
-const nameInp = createField("Cardholder Name", "e.g. Jane Appleseed", 30);
-const numInp = createField("Card Number", "e.g. 1234 5678 9123 0000", 19);
-
-const row = document.createElement("div");
-row.style.display = "flex";
-row.style.gap = "15px";
-
-const dateInp = createField("Exp. Date (MM/YY)", "MM/YY", 5);
-const cvcInp = createField("CVC", "e.g. 123", 3);
-row.append(dateInp.cont, cvcInp.cont);
-
-const btn = document.createElement("button");
-btn.innerText = "Confirm";
-btn.type = "button";
-btn.style.padding = "15px";
-btn.style.backgroundColor = "#21092f";
-btn.style.color = "white";
-btn.style.border = "none";
-btn.style.borderRadius = "8px";
-btn.style.cursor = "pointer";
-btn.style.fontSize = "18px";
-
-form.append(nameInp.cont, numInp.cont, row, btn);
-right.append(form);
-app.append(left, right);
-
-// --- ЛОГИКА ОБНОВЛЕНИЯ (JS) ---
-
-nameInp.input.addEventListener("input", (e) => {
-    cardName.innerText = e.target.value.toUpperCase() || "JANE APPLESEED";
-});
-
-numInp.input.addEventListener("input", (e) => {
-    let val = e.target.value.replace(/\D/g, "");
-    let formatted = val.match(/.{1,4}/g)?.join(" ") || "";
-    e.target.value = formatted;
-    number.innerText = formatted || "0000 0000 0000 0000";
-});
-
-dateInp.input.addEventListener("input", (e) => {
-    let val = e.target.value.replace(/\D/g, "");
-    if (val.length >= 2) val = val.slice(0, 2) + "/" + val.slice(2, 4);
-    e.target.value = val;
-    cardDate.innerText = val || "00/00";
-});
-
-cvcInp.input.addEventListener("input", (e) => {
-    cvcDisplay.innerText = e.target.value || "000";
-});
-
-// Адаптация для мобильных
-if (window.innerWidth < 1000) {
-    app.style.flexDirection = "column";
-    left.style.width = "100%";
-    left.style.height = "250px";
-    front.style.width = "280px";
-    front.style.height = "160px";
-    front.style.top = "40px";
-    front.style.left = "20px";
-    back.style.width = "280px";
-    back.style.height = "160px";
-    back.style.top = "100px";
-    back.style.left = "60px";
-    right.style.marginTop = "80px";
-}
-</script>
+    cardHolderName.addEventListener('input', function () {
+      one.innerHTML = `${cardHolderName.value}`
+    })
+    cardNumber.addEventListener('input', function () {
+      two.innerHTML = `${cardNumber.value}`
+    })
+    mm.addEventListener('input', function () {
+      three.innerHTML = `${mm.value}/${yy.value}`
+    })
+    yy.addEventListener('input', function () {
+      three.innerHTML = `${mm.value}/${yy.value}`
+    })
+    cvc.addEventListener('input', function () {
+      four.innerHTML = `${cvc.value}`
+    })
+    confirm.addEventListener('click', function() {
+      right.innerHTML = `<div style="display: flex; flex-direction: column; justify-content: space-around; align-items: center;">
+    <img src="images/icon-complete.svg">
+    <h1>Thank You!</h1>
+    <p style="opacity: 0.5; text-transform: none;">We've added your details</p>
+    <button style="padding: 10px; border-radius: 5px;background-color: rgb(34, 9, 30); color: white; border: none; width: 550px;" class="confirm">Confirm</button>
+  </div>
+      `
+    })
+  </script>
 </body>
 </html>
